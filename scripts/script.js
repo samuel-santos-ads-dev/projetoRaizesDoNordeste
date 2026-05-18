@@ -1,3 +1,6 @@
+// ========== Variável global de unidade ==========
+let unidadeAtualCardapio = '';
+
 // ========== Utilidades e segurança ==========
 function safeParse(json) {
     try {
@@ -47,9 +50,7 @@ function updateUserData(userData) {
 function atualizarIconeLogin() {
     const iconLogin = document.getElementById('iconelogin');
     if (!iconLogin) return;
-
     let base = window.location.pathname.includes('/paginas/') ? '' : 'paginas/';
-
     if (currentUser) {
         iconLogin.innerHTML = '<i class="fa-solid fa-user"></i>';
         iconLogin.href = base + 'conta.html';
@@ -62,31 +63,18 @@ function atualizarIconeLogin() {
 // ========== Menu Hamburguer ==========
 let menudecima = document.querySelector('.menudecima');
 let menuhamburguer = document.querySelector('.menuhamburguer');
-
 function clicado() {
     if (menudecima && menuhamburguer) {
         menudecima.classList.toggle('menu-aberto');
         menuhamburguer.classList.toggle('clicou');
-        if (menudecima.classList.contains('menu-aberto')) {
-            let primeiroLink = menudecima.querySelector('a');
-            if (primeiroLink) primeiroLink.focus();
-        } else {
-            menuhamburguer.focus();
-        }
     }
 }
-
 document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && menudecima && menudecima.classList.contains('menu-aberto')) {
-        clicado();
-    }
+    if (e.key === 'Escape' && menudecima && menudecima.classList.contains('menu-aberto')) clicado();
 });
-
 document.addEventListener('click', function(e) {
     if (menudecima && menuhamburguer && menudecima.classList.contains('menu-aberto')) {
-        if (!menudecima.contains(e.target) && !menuhamburguer.contains(e.target)) {
-            clicado();
-        }
+        if (!menudecima.contains(e.target) && !menuhamburguer.contains(e.target)) clicado();
     }
 });
 
@@ -94,55 +82,47 @@ document.addEventListener('click', function(e) {
 function criarModal() {
     const existente = document.getElementById('modal-custom');
     if (existente) existente.remove();
-
     const modal = document.createElement('div');
     modal.id = 'modal-custom';
     modal.innerHTML = `
-        <div class="modal-overlay">
-            <div class="modal-box">
-                <p class="modal-mensagem"></p>
-                <div class="modal-botoes">
-                    <button class="modal-btn modal-btn-ok">OK</button>
-                    <button class="modal-btn modal-btn-cancelar">Cancelar</button>
+        <div class="modaloverlay">
+            <div class="modalbox">
+                <p class="modalmensagem"></p>
+                <div class="modalbotoes">
+                    <button class="modalbtn modalbtnok">OK</button>
+                    <button class="modalbtn modalbtncancelar">Cancelar</button>
                 </div>
             </div>
         </div>
     `;
     document.body.appendChild(modal);
-
     if (!document.getElementById('modal-estilos')) {
         const style = document.createElement('style');
         style.id = 'modal-estilos';
         style.textContent = `
-            .modal-overlay {
-                position: fixed; top: 0px; left: 0px;
-                width: 100%; height: 100%;
-                background: rgba(0,0,0,0.6);
-                display: flex; align-items: center; justify-content: center;
-                z-index: 9999;
+            .modaloverlay {
+                position: fixed; top: 0px; left: 0px; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 9999;
             }
-            .modal-box {
-                background: white; padding: 24px; border-radius: 16px;
-                max-width: 400px; width: 90%;
-                text-align: center;
-                box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+            .modalbox {
+                background: white; padding: 24px; border-radius: 16px; max-width: 400px; width: 90%; text-align: center;
             }
-            .modal-mensagem {
-                font-size: 1.1em; color: #3B2F2F;
-                margin: 0px 0px 20px; white-space: pre-line;
-                font-family: system-ui, sans-serif;
+            .modalmensagem {
+                font-size: 1.1em; color: #3B2F2F; margin: 0px 0px 20px; white-space: pre-line;
             }
-            .modal-botoes {
+            .modalbotoes {
                 display: flex; gap: 10px; justify-content: center;
             }
-            .modal-btn {
-                padding: 10px 20px; border: none; border-radius: 20px;
-                font-weight: bold; cursor: pointer; transition: 0.2s;
-                font-family: system-ui, sans-serif;
+            .modalbtn {
+                padding: 10px 20px; border: none; border-radius: 20px; font-weight: bold; cursor: pointer;
             }
-            .modal-btn-ok { background: #C1440E; color: white; }
-            .modal-btn-cancelar { background: #ddd; color: #333; }
-            .modal-btn:active { transform: scale(0.95); }
+            .modalbtnok {
+                background: #C1440E; color: white;
+            }
+            .modalbtncancelar {
+                background: #ddd; color: #333;
+            }
+            .modalbtn:active { transform: scale(0.95); }
         `;
         document.head.appendChild(style);
     }
@@ -151,13 +131,11 @@ function criarModal() {
 function mostrarModal(mensagem, tipo = 'alert') {
     return new Promise((resolve) => {
         criarModal();
-        const overlay = document.querySelector('.modal-overlay');
-        const msgEl = document.querySelector('.modal-mensagem');
-        const btnOk = document.querySelector('.modal-btn-ok');
-        const btnCancelar = document.querySelector('.modal-btn-cancelar');
-
+        const overlay = document.querySelector('.modaloverlay');
+        const msgEl = document.querySelector('.modalmensagem');
+        const btnOk = document.querySelector('.modalbtnok');
+        const btnCancelar = document.querySelector('.modalbtncancelar');
         msgEl.textContent = mensagem;
-
         if (tipo === 'alert') {
             btnCancelar.style.display = 'none';
             btnOk.textContent = 'OK';
@@ -166,54 +144,35 @@ function mostrarModal(mensagem, tipo = 'alert') {
             btnOk.textContent = 'Sim';
             btnCancelar.textContent = 'Cancelar';
         }
-
-        function fechar(resultado) {
-            overlay.remove();
-            resolve(resultado);
-        }
-
+        function fechar(resultado) { overlay.remove(); resolve(resultado); }
         btnOk.onclick = () => fechar(true);
         btnCancelar.onclick = () => fechar(false);
-        overlay.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') fechar(false);
-        });
+        overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(false); });
         btnOk.focus();
     });
 }
 
-// ========== Simulação de Pagamento ==========
 function simularPagamento(total) {
     return new Promise((resolve) => {
         criarModal();
-        const overlay = document.querySelector('.modal-overlay');
-        const msgEl = document.querySelector('.modal-mensagem');
-        const btnOk = document.querySelector('.modal-btn-ok');
-        const btnCancelar = document.querySelector('.modal-btn-cancelar');
-        const botoesDiv = document.querySelector('.modal-botoes');
-
+        const overlay = document.querySelector('.modaloverlay');
+        const msgEl = document.querySelector('.modalmensagem');
+        const btnOk = document.querySelector('.modalbtnok');
+        const btnCancelar = document.querySelector('.modalbtncancelar');
+        const botoesDiv = document.querySelector('.modalbotoes');
         msgEl.textContent = `Pagamento no valor de R$ ${total.toFixed(2)}\nEscolha a forma de pagamento:`;
-
         btnOk.style.display = 'none';
         btnCancelar.style.display = 'inline-block';
         btnCancelar.textContent = 'Cancelar';
-
         const btnCartao = document.createElement('button');
-        btnCartao.className = 'modal-btn modal-btn-ok';
+        btnCartao.className = 'modalbtn modalbtnok';
         btnCartao.textContent = '💳 Cartão';
         const btnPix = document.createElement('button');
-        btnPix.className = 'modal-btn modal-btn-ok';
+        btnPix.className = 'modalbtn modalbtnok';
         btnPix.textContent = '📱 Pix';
-
         botoesDiv.insertBefore(btnCartao, btnCancelar);
         botoesDiv.insertBefore(btnPix, btnCancelar);
-
-        function fechar(resultado) {
-            btnCartao.remove();
-            btnPix.remove();
-            overlay.remove();
-            resolve(resultado);
-        }
-
+        function fechar(resultado) { btnCartao.remove(); btnPix.remove(); overlay.remove(); resolve(resultado); }
         function processarPagamento(metodo) {
             msgEl.textContent = `Processando pagamento via ${metodo}...`;
             [btnCartao, btnPix, btnCancelar].forEach(b => b.disabled = true);
@@ -228,13 +187,9 @@ function simularPagamento(total) {
                 }
             }, 1500);
         }
-
         btnCartao.onclick = () => processarPagamento('Cartão');
         btnPix.onclick = () => processarPagamento('Pix');
         btnCancelar.onclick = () => fechar(false);
-        overlay.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') fechar(false);
-        });
     });
 }
 
@@ -250,6 +205,30 @@ function salvarCarrinho(carrinho) {
 
 function adicionarAoCarrinho(nome, preco, imagem) {
     if (!checkLogin()) return;
+
+    const estouNoIndex = window.location.pathname.endsWith('index.html') || 
+                         window.location.pathname === '/' || 
+                         window.location.pathname.endsWith('/projetoRaizesDoNordeste/');
+
+    if (!estouNoIndex) {
+        if (!unidadeAtualCardapio) {
+            mostrarModal('Selecione uma unidade no cardápio antes de adicionar itens.');
+            return;
+        }
+
+        const produtoCompleto = produtosCardapio.find(p => p.nome === nome);
+        if (!produtoCompleto) {
+            mostrarModal('Produto não encontrado na base.');
+            return;
+        }
+
+        const cardapioLocal = cardapioPorUnidade[unidadeAtualCardapio];
+        if (!cardapioLocal || !cardapioLocal.some(p => p.nome === nome)) {
+            mostrarModal(`⚠️ "${nome}" não está disponível na unidade ${unidadeAtualCardapio}. Escolha outro item ou troque de unidade.`);
+            return;
+        }
+    }
+
     let carrinho = obterCarrinho();
     let itemExistente = carrinho.find(item => item.nome === nome);
     if (itemExistente) {
@@ -262,76 +241,58 @@ function adicionarAoCarrinho(nome, preco, imagem) {
     atualizarContador();
 }
 
-// ========== Retorno visual (toast) ==========
 function mostrarFeedback(nome, emoji = '🛒') {
     let aviso = document.createElement('div');
     aviso.textContent = `${nome} ${emoji}`;
     Object.assign(aviso.style, {
-        position: 'fixed',
-        bottom: '70px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        background: '#C1440E',
-        color: 'white',
-        padding: '10px 16px',
-        borderRadius: '20px',
-        fontSize: '0.9em',
-        zIndex: '999'
+        position: 'fixed', bottom: '70px', left: '50%', transform: 'translateX(-50%)',
+        background: '#C1440E', color: 'white', padding: '10px 16px', borderRadius: '20px',
+        fontSize: '0.9em', zIndex: '999'
     });
     document.body.appendChild(aviso);
     setTimeout(() => aviso.remove(), 3000);
 }
 
-// ========== Carrinho (página) ==========
 function carregarCarrinho() {
     let lista = document.getElementById('listacarrinho');
     let totalElemento = document.getElementById('total');
     let pontosElemento = document.getElementById('pontos');
     if (!lista) return;
-
     if (!currentUser) {
         lista.innerHTML = '<p>Faça login para ver seu carrinho.</p>';
         return;
     }
-
     let carrinho = obterCarrinho();
     lista.innerHTML = '';
-
     if (carrinho.length === 0) {
         lista.innerHTML = '<p>Seu carrinho está vazio 😢</p>';
         if (totalElemento) totalElemento.innerText = 'R$ 0,00';
         if (pontosElemento) pontosElemento.innerText = '0 pontos';
         return;
     }
-
     let total = 0;
     carrinho.forEach((item, index) => {
         let quantidade = item.quantidade || 1;
         let subtotal = item.preco * quantidade;
         total += subtotal;
-
         lista.innerHTML += `
             <li class="itemcarrinho">
                 <img src="${item.imagem}" alt="${item.nome}" class="imagemicone">
                 <div class="informacao">
                     <strong>${item.nome}</strong>
                     <div class="controlequantidade">
-                        <button onclick="diminuirItem(${index})" aria-label="Diminuir quantidade de ${item.nome}">-</button>
+                        <button onclick="diminuirItem(${index})">-</button>
                         <span>${quantidade}</span>
-                        <button onclick="aumentarItem(${index})" aria-label="Aumentar quantidade de ${item.nome}">+</button>
+                        <button onclick="aumentarItem(${index})">+</button>
                     </div>
                     <span>R$ ${subtotal.toFixed(2)}</span>
                 </div>
-                <button class="remover" onclick="removerItemTotal(${index})" aria-label="Remover ${item.nome} do carrinho">❌</button>
+                <button class="remover" onclick="removerItemTotal(${index})">❌</button>
             </li>
         `;
     });
-
     if (totalElemento) totalElemento.innerText = 'R$ ' + total.toFixed(2);
-    if (pontosElemento) {
-    const pontosPrevistos = Math.floor(total * 10);
-    pontosElemento.innerText = pontosPrevistos + ' pontos';
-    }
+    if (pontosElemento) pontosElemento.innerText = Math.floor(total * 10) + ' pontos';
 }
 
 function aumentarItem(index) { let c = obterCarrinho(); c[index].quantidade++; salvarCarrinho(c); carregarCarrinho(); atualizarContador(); }
@@ -358,7 +319,6 @@ function salvarPedido(carrinho, total, pontosganhos, unidade) {
     });
     localStorage.setItem('pedidos_' + currentUser, JSON.stringify(pedidos));
 }
-
 const tempoParaPronto = 1, tempoParaRetirado = 2;
 
 function carregarPedidos() {
@@ -381,7 +341,6 @@ function carregarPedidos() {
         if (p.status === 'Pronto para retirada' && min >= tempoParaRetirado) { p.status = 'Pedido retirado'; mudou = true; }
     });
     if (mudou) localStorage.setItem('pedidos_' + currentUser, JSON.stringify(pedidos));
-
     container.innerHTML = pedidos.map(p => {
         let cls = p.status === 'Em preparo' ? 'statusempreparo' : p.status === 'Pronto para retirada' ? 'statuspronto' : 'statusretirado';
         return `<article class="pedidocard">
@@ -414,28 +373,29 @@ async function finalizarPedido(event) {
         return;
     }
 
-    if (typeof cardapioPorUnidade !== 'undefined' && cardapioPorUnidade[unidade]) {
-        const cardapioLocal = cardapioPorUnidade[unidade];
-        const nomesValidos = cardapioLocal.map(p => p.nome);
-        const itensInvalidos = carrinho.filter(item => !nomesValidos.includes(item.nome));
-        if (itensInvalidos.length > 0) {
-            const lista = itensInvalidos.map(i => `• ${i.nome}`).join('\n');
-            await mostrarModal(`Os seguintes itens não estão disponíveis na unidade ${unidade}:\n${lista}\nRemova-os ou escolha outra unidade.`);
-            return;
-        }
+    const cardapioDaUnidade = cardapioPorUnidade[unidade];
+    if (!cardapioDaUnidade) {
+        await mostrarModal(`⚠️ A unidade "${unidade}" não possui cardápio cadastrado. Escolha outra unidade.`);
+        return;
+    }
+    const nomesValidos = cardapioDaUnidade.map(p => p.nome.trim().toLowerCase());
+    const itensInvalidos = carrinho.filter(item => {
+        const nomeItem = item.nome.trim().toLowerCase();
+        return !nomesValidos.includes(nomeItem);
+    });
+    if (itensInvalidos.length > 0) {
+        const lista = itensInvalidos.map(i => `• ${i.nome}`).join('\n');
+        await mostrarModal(`❌ Os seguintes itens NÃO estão disponíveis na unidade "${unidade}":\n\n${lista}\n\nRemova-os ou escolha outra unidade.`);
+        return;
     }
 
     let totalBruto = 0;
-    carrinho.forEach(item => {
-        totalBruto += item.preco * item.quantidade;
-    });
-
+    carrinho.forEach(item => { totalBruto += item.preco * item.quantidade; });
     let userData = getUserData(currentUser);
     let desconto = userData.desconto || 0;
     let totalFinal = totalBruto;
     let descontoUtilizado = 0;
     let pontosEstorno = 0;
-
     if (desconto > 0) {
         if (desconto >= totalBruto) {
             descontoUtilizado = totalBruto;
@@ -449,7 +409,6 @@ async function finalizarPedido(event) {
         }
         userData.desconto = 0;
     }
-
     if (totalFinal > 0) {
         const pago = await simularPagamento(totalFinal);
         if (!pago) {
@@ -457,29 +416,19 @@ async function finalizarPedido(event) {
             return;
         }
     }
-
     const pontosGanhos = totalFinal * 10;
     userData.pontos = (userData.pontos || 0) + pontosGanhos;
     updateUserData(userData);
     salvarPedido(carrinho, totalFinal, pontosGanhos, unidade);
-
     let msg = `🛒 Pedido concluído!\nUnidade: ${unidade}\n`;
-    carrinho.forEach(item => {
-        msg += `• ${item.nome} (x${item.quantidade}) - R$ ${(item.preco * item.quantidade).toFixed(2)}\n`;
-    });
+    carrinho.forEach(item => { msg += `• ${item.nome} (x${item.quantidade}) - R$ ${(item.preco * item.quantidade).toFixed(2)}\n`; });
     msg += `\nSubtotal: R$ ${totalBruto.toFixed(2)}`;
-    if (descontoUtilizado > 0) {
-        msg += `\nDesconto aplicado: -R$ ${descontoUtilizado.toFixed(2)}`;
-    }
-    if (pontosEstorno > 0) {
-        msg += `\nTroco convertido em pontos: +${pontosEstorno} pontos`;
-    }
+    if (descontoUtilizado > 0) msg += `\nDesconto aplicado: -R$ ${descontoUtilizado.toFixed(2)}`;
+    if (pontosEstorno > 0) msg += `\nTroco convertido em pontos: +${pontosEstorno} pontos`;
     msg += `\nTotal pago: R$ ${totalFinal.toFixed(2)}`;
     msg += `\nVocê ganhou +${Math.floor(pontosGanhos)} pontos nesta compra!`;
-
     await mostrarModal(msg);
     mostrarFeedback('Pedido confirmado!', '🎉');
-
     localStorage.removeItem('carrinho_' + currentUser);
     atualizarContador();
     setTimeout(() => { window.location.href = 'pedidos.html'; }, 2000);
@@ -500,7 +449,6 @@ function initLoginPage() {
         document.getElementById('painelcadastro').classList.add('active');
         document.getElementById('painellogin').classList.remove('active');
     });
-
     document.getElementById('painellogin').addEventListener('submit', async function(e) {
         e.preventDefault();
         const ok = await mostrarModal('Ao entrar, você concorda com nossos Termos de Uso e Política de Privacidade.', 'confirm');
@@ -517,22 +465,18 @@ function initLoginPage() {
             document.getElementById('errologin').textContent = 'Usuário ou senha inválidos.';
         }
     });
-
     document.getElementById('painelcadastro').addEventListener('submit', async function(e) {
         e.preventDefault();
         const ok = await mostrarModal('Ao criar a conta, você concorda com nossos Termos de Uso e Política de Privacidade.', 'confirm');
         if (!ok) return;
-
-        let nome   = document.getElementById('nomecadastro').value.trim();
-        let email  = document.getElementById('emailcadastro').value.trim();
+        let nome = document.getElementById('nomecadastro').value.trim();
+        let email = document.getElementById('emailcadastro').value.trim();
         let telefone = document.getElementById('telefonecadastro').value.trim();
-        let user   = document.getElementById('usuariocadastro').value.trim();
-        let pass   = document.getElementById('senhacadastro').value;
-        let pass2  = document.getElementById('senhacadastro2').value;
+        let user = document.getElementById('usuariocadastro').value.trim();
+        let pass = document.getElementById('senhacadastro').value;
+        let pass2 = document.getElementById('senhacadastro2').value;
         let unidadepreferida = document.getElementById('unidadepreferida').value;
-        let ofertas = document.getElementById('ofertas').checked;
         let erro = document.getElementById('errocadastro');
-
         if (!nome || !user || !pass || !unidadepreferida) {
             erro.textContent = 'Preencha os campos obrigatórios.';
             return;
@@ -546,17 +490,11 @@ function initLoginPage() {
             erro.textContent = 'Nome de usuário já existe.';
             return;
         }
-
         let novo = {
-            username: user,
-            password: pass,
-            nome: nome,
-            email: email,
-            telefone: telefone,
-            unidadepreferida: unidadepreferida,
-            ofertas: ofertas,
-            pontos: 0,
-            desconto: 0
+            username: user, password: pass, nome: nome, email: email,
+            telefone: telefone, unidadepreferida: unidadepreferida,
+            ofertas: document.getElementById('ofertas').checked,
+            pontos: 0, desconto: 0
         };
         users.push(novo);
         saveUsers(users);
@@ -568,16 +506,49 @@ function initLoginPage() {
 // ========== Conta ==========
 function initContaPage() {
     if (!document.getElementById('nomeusuario')) return;
-    if (!checkLogin()) return;
+    
+    if (!checkLogin(false)) {
+        window.location.href = '../index.html';
+        return;
+    }
+    
     let userData = getUserData(currentUser);
-    document.getElementById('nomeusuario').textContent = currentUser;
-    document.getElementById('pontosusuario').textContent = userData.pontos || 0;
-    document.getElementById('descontousuario').textContent = (userData.desconto || 0) > 0 ? 'R$ ' + userData.desconto.toFixed(2) : 'Nenhum';
-    document.getElementById('btnsair').addEventListener('click', () => {
+    if (!userData) {
         sessionStorage.removeItem('loggedInUser');
         currentUser = null;
         window.location.href = '../index.html';
-    });
+        return;
+    }
+    
+    document.getElementById('nomeusuario').textContent = currentUser;
+    document.getElementById('pontosusuario').textContent = userData.pontos || 0;
+    document.getElementById('descontousuario').textContent = (userData.desconto || 0) > 0 ? 'R$ ' + userData.desconto.toFixed(2) : 'Nenhum';
+    
+    const btnSair = document.getElementById('btnsair');
+    if (btnSair) {
+        btnSair.addEventListener('click', () => {
+            sessionStorage.removeItem('loggedInUser');
+            currentUser = null;
+            window.location.href = '../index.html';
+        });
+    }
+    
+    const btnLimpar = document.getElementById('btnLimparDados');
+    if (btnLimpar) {
+        btnLimpar.addEventListener('click', async () => {
+            const confirmado = await mostrarModal(
+                '⚠️ Isso limpará TODOS os dados do navegador (unidade salva, carrinho, pedidos, usuários, etc.). Deseja continuar?',
+                'confirm'
+            );
+            if (confirmado) {
+                localStorage.clear();
+                sessionStorage.removeItem('loggedInUser');
+                currentUser = null;
+                await mostrarModal('✅ Dados limpos! A página será recarregada.');
+                location.reload();
+            }
+        });
+    }
 }
 
 // ========== Fidelidade ==========
@@ -585,17 +556,9 @@ function renderRecompensas() {
     let userData = getUserData(currentUser);
     document.getElementById('pontosfidelidade').textContent = userData.pontos || 0;
     document.getElementById('descontofidelidade').textContent = (userData.desconto || 0) > 0 ? 'R$ ' + userData.desconto.toFixed(2) : 'Nenhum';
-    const recompensas = typeof recompensasMock !== 'undefined' ? recompensasMock : [
-        { pontos: 50, desconto: 5 },
-        { pontos: 100, desconto: 10 },
-        { pontos: 200, desconto: 20 },
-        { pontos: 350, desconto: 35 },
-        { pontos: 500, desconto: 50 },
-        { pontos: 1000, desconto: 100 }
-    ];
     let grid = document.getElementById('gridrecompensas');
     if (!grid) return;
-    grid.innerHTML = recompensas.map(r => `
+    grid.innerHTML = recompensasMock.map(r => `
         <article class="cardrecompensa">
             <p>⭐ ${r.pontos} pontos</p><p>🏷️ R$ ${r.desconto.toFixed(2)} de desconto</p>
             <button class="botaoresgate" data-pontos="${r.pontos}" data-desconto="${r.desconto}">Resgatar</button>
@@ -606,7 +569,6 @@ function renderRecompensas() {
         }
     };
 }
-
 async function resgatarRecompensa(pontosCusto, descontoValor) {
     let userData = getUserData(currentUser);
     if (userData.pontos < pontosCusto) {
@@ -623,47 +585,31 @@ async function resgatarRecompensa(pontosCusto, descontoValor) {
     renderRecompensas();
     await mostrarModal('Desconto resgatado com sucesso!');
 }
-
 function initFidelidadePage() {
     if (!document.getElementById('pontosfidelidade')) return;
     if (!checkLogin()) return;
     renderRecompensas();
 }
 
-// ========== Mock Data ==========
+// ========== Renderização de cards ==========
 function getPrefixoImagem() {
     return window.location.pathname.includes('/paginas/') ? '../' : '';
 }
-
 function criarCard(produto, prefixo) {
-    return `
-        <article class="card">
-            <img src="${prefixo}${produto.imagem}" alt="${produto.nome}">
-            <h3>${produto.nome}</h3>
-            <p class="preco">R$ ${produto.preco.toFixed(2)}</p>
-            <button class="adicionarcarrinho" aria-label="Adicionar ${produto.nome} ao carrinho">+</button>
-        </article>
-    `;
+    return `<article class="card"><img src="${prefixo}${produto.imagem}" alt="${produto.nome}"><h3>${produto.nome}</h3><p class="preco">R$ ${produto.preco.toFixed(2)}</p><button class="adicionarcarrinho" aria-label="Adicionar ${produto.nome} ao carrinho">+</button></article>`;
 }
-
 function criarCardDetalhado(produto, prefixo) {
-    return `
-        <article class="itenscardapio">
-            <div class="topocard">
-                <img src="${prefixo}${produto.imagem}" alt="${produto.nome}">
-                <p class="descricaocardapio">${produto.descricao}</p>
-            </div>
-            <h3>${produto.nome}</h3>
-            <p class="preco">R$ ${produto.preco.toFixed(2)}</p>
-            <button class="adicionarcarrinho" aria-label="Adicionar ${produto.nome} ao carrinho">+</button>
-            <details>
-                <summary>Mais detalhes</summary>
-                <p class="descricaodetalhe">${produto.detalhe}</p>
-                <p class="tempo">⏱ ${produto.tempo}</p>
-                <p class="avaliacao">${produto.avaliacao}</p>
-            </details>
-        </article>
-    `;
+    return `<article class="itenscardapio">
+        <div class="topocard"><img src="${prefixo}${produto.imagem}" alt="${produto.nome}"><p class="descricaocardapio">${produto.descricao}</p></div>
+        <h3>${produto.nome}</h3>
+        <p class="preco">R$ ${produto.preco.toFixed(2)}</p>
+        <button class="adicionarcarrinho" aria-label="Adicionar ${produto.nome} ao carrinho">+</button>
+        <details><summary>Mais detalhes</summary>
+        <p class="descricaodetalhe">${produto.detalhe}</p>
+        <p class="tempo">⏱ ${produto.tempo}</p>
+        <p class="avaliacao">${produto.avaliacao}</p>
+        </details>
+    </article>`;
 }
 
 // ========== Inicialização ==========
@@ -697,24 +643,29 @@ window.addEventListener('load', () => {
 
     const prefixoImg = getPrefixoImagem();
 
-    const gridPromo = document.getElementById('gridPromocoes');
+    const gridPromo = document.getElementById('gridpromocoes');
     if (gridPromo && typeof produtosPromocoes !== 'undefined') {
         gridPromo.innerHTML = produtosPromocoes.map(p => criarCard(p, prefixoImg)).join('');
     }
-
-    const gridInicio = document.getElementById('gridCardapioInicio');
+    const gridInicio = document.getElementById('gridcardapioinicio');
     if (gridInicio && typeof produtosCardapio !== 'undefined') {
         gridInicio.innerHTML = produtosCardapio.slice(0, 6).map(p => criarCard(p, prefixoImg)).join('');
     }
 
-    const selectUnidadeCardapio = document.getElementById('unidadeCardapio');
-    const gridCompleta = document.getElementById('gridCardapioCompleto');
+    const selectUnidadeCardapio = document.getElementById('unidadecardapio');
+    const gridCompleta = document.getElementById('gridcardapiocompleto');
     if (selectUnidadeCardapio && gridCompleta) {
         function carregarCardapioPorUnidade() {
             const unidade = selectUnidadeCardapio.value;
-            if (unidade && typeof cardapioPorUnidade !== 'undefined' && cardapioPorUnidade[unidade]) {
+            unidadeAtualCardapio = unidade;
+            if (unidade) {
+                localStorage.setItem('unidadeAtualCardapio', unidade);
+            } else {
+                localStorage.removeItem('unidadeAtualCardapio');
+            }
+            if (unidade && cardapioPorUnidade[unidade]) {
                 const itens = cardapioPorUnidade[unidade];
-                if (itens.length > 0) {
+                if (itens.length) {
                     gridCompleta.innerHTML = itens.map(p => criarCardDetalhado(p, prefixoImg)).join('');
                 } else {
                     gridCompleta.innerHTML = '<p>Esta unidade não possui itens no momento.</p>';
@@ -724,6 +675,35 @@ window.addEventListener('load', () => {
             }
         }
         selectUnidadeCardapio.addEventListener('change', carregarCardapioPorUnidade);
+        gridCompleta.innerHTML = '<p>Selecione uma unidade para visualizar o cardápio.</p>';
+    }
+
+    const selectRetirada = document.getElementById('unidaderetirada');
+    if (selectRetirada) {
+        const unidadeSalva = localStorage.getItem('unidadeAtualCardapio');
+        if (unidadeSalva && [...selectRetirada.options].some(opt => opt.value === unidadeSalva)) {
+            selectRetirada.value = unidadeSalva;
+        }
+        selectRetirada.addEventListener('change', () => {
+            const novaUnidade = selectRetirada.value;
+            unidadeAtualCardapio = novaUnidade;
+            localStorage.setItem('unidadeAtualCardapio', novaUnidade);
+            let carrinho = obterCarrinho();
+            let itensRemovidos = [];
+            let carrinhoFiltrado = carrinho.filter(item => {
+                const cardapioLocal = cardapioPorUnidade[novaUnidade];
+                if (!cardapioLocal) return false;
+                const disponivel = cardapioLocal.some(p => p.nome === item.nome);
+                if (!disponivel) itensRemovidos.push(item.nome);
+                return disponivel;
+            });
+            if (itensRemovidos.length) {
+                mostrarModal(`Os seguintes itens não estão disponíveis na unidade ${novaUnidade} e foram removidos:\n${itensRemovidos.join(', ')}`);
+                salvarCarrinho(carrinhoFiltrado);
+                carregarCarrinho();
+                atualizarContador();
+            }
+        });
     }
 
     // ====== Ano automático ======
@@ -732,3 +712,4 @@ window.addEventListener('load', () => {
     let anoatual = data.getFullYear();
     ano.textContent = anoatual;
 });
+

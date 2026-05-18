@@ -63,7 +63,6 @@ const unidades = [
 ];
 
 const cardapioPorUnidade = {
-    // Capitais – cardápio completo
     "São Luís - Centro":    produtosCardapio,
     "Fortaleza":            produtosCardapio,
     "Recife":               produtosCardapio,
@@ -72,72 +71,33 @@ const cardapioPorUnidade = {
     "João Pessoa":          produtosCardapio,
 
     "Paço do Lumiar": [
-        // Itens da home (garantidos em todas as unidades)
-        produtosCardapio[0],  // Acarajé recheado
-        produtosCardapio[1],  // Amendoim frito
-        produtosCardapio[2],  // Bolo de milho
-        produtosCardapio[3],  // Coxinha
-        produtosCardapio[4],  // Coxinha de feijão
-        produtosCardapio[5],  // Coxinha de macaxeira
-        produtosCardapio[16], // Tapioca com carne (promo)
-        produtosCardapio[11], // Mungunzá (promo)
-        produtosCardapio[18], // Açaí (promo)
-        produtosCardapio[20], // Suco de acerola (promo)
-        // Itens adicionais (12)
-        produtosCardapio[6],  // Cuscuz com manteiga
-        produtosCardapio[7],  // Enroladinho de salsicha
-        produtosCardapio[8],  // Espetinho
-        produtosCardapio[9],  // Macaxeira com carne de sol
-        produtosCardapio[10], // Mini hambúrguer
-        produtosCardapio[13], // Pão de queijo
-        produtosCardapio[15], // Queijo na brasa
-        produtosCardapio[19], // Suco de abacaxi
-        produtosCardapio[21], // Suco de caju
-        produtosCardapio[24], // Suco de graviola
-        produtosCardapio[25], // Suco de laranja
-        produtosCardapio[27]  // Suco de maracujá
-        // Total: 22 itens
+        produtosCardapio[0], produtosCardapio[1], produtosCardapio[2], 
+        produtosCardapio[3], produtosCardapio[4], produtosCardapio[5],  
+        produtosCardapio[16], produtosCardapio[11], produtosCardapio[18], 
+        produtosCardapio[20], produtosCardapio[6], produtosCardapio[7], 
+        produtosCardapio[8], produtosCardapio[9], produtosCardapio[10], 
+        produtosCardapio[13], produtosCardapio[15], produtosCardapio[19], 
+        produtosCardapio[21], produtosCardapio[24], produtosCardapio[25], 
+        produtosCardapio[27]
     ],
     "São José de Ribamar": [
-        // Itens da home
         produtosCardapio[0], produtosCardapio[1], produtosCardapio[2],
         produtosCardapio[3], produtosCardapio[4], produtosCardapio[5],
-        produtosCardapio[16], produtosCardapio[11], produtosCardapio[18], produtosCardapio[20],
-        // Itens adicionais (10)
-        produtosCardapio[8],  // Espetinho
-        produtosCardapio[9],  // Macaxeira com carne de sol
-        produtosCardapio[10], // Mini hambúrguer
-        produtosCardapio[14], // Pastel de vento
-        produtosCardapio[15], // Queijo na brasa
-        produtosCardapio[19], // Suco de abacaxi
-        produtosCardapio[22], // Suco de coco
-        produtosCardapio[23], // Suco de goiaba
-        produtosCardapio[25], // Suco de laranja
-        produtosCardapio[28]  // Suco de pitaya
-        // Total: 20 itens
+        produtosCardapio[16], produtosCardapio[11], produtosCardapio[18], produtosCardapio[20], produtosCardapio[8], produtosCardapio[9], 
+        produtosCardapio[10], produtosCardapio[14], produtosCardapio[15], 
+        produtosCardapio[19], produtosCardapio[22], produtosCardapio[23],
+        produtosCardapio[25], produtosCardapio[28]
     ],
     "Raposa": [
-        // Itens da home
         produtosCardapio[0], produtosCardapio[1], produtosCardapio[2],
         produtosCardapio[3], produtosCardapio[4], produtosCardapio[5],
-        produtosCardapio[16], produtosCardapio[11], produtosCardapio[18], produtosCardapio[20],
-        // Itens adicionais (6)
-        produtosCardapio[6],  // Cuscuz com manteiga
-        produtosCardapio[14], // Pastel de vento
-        produtosCardapio[22], // Suco de coco
-        produtosCardapio[25], // Suco de laranja
-        produtosCardapio[26], // Limonada
-        produtosCardapio[27]  // Suco de maracujá
-        // Total: 16 itens
+        produtosCardapio[16], produtosCardapio[11], produtosCardapio[18], produtosCardapio[20], produtosCardapio[6], produtosCardapio[14],
+        produtosCardapio[22], produtosCardapio[25], produtosCardapio[26],
+        produtosCardapio[27]
     ],
     "Barreirinhas": [
-        // Itens da home
         produtosCardapio[0], produtosCardapio[1], produtosCardapio[2],
         produtosCardapio[3], produtosCardapio[4], produtosCardapio[5],
-        produtosCardapio[16], produtosCardapio[11], produtosCardapio[18], produtosCardapio[20],
-        // Itens adicionais (2)
-        produtosCardapio[13], // Pão de queijo
-        produtosCardapio[27]  // Suco de maracujá
-        // Total: 12 itens
+        produtosCardapio[16], produtosCardapio[11], produtosCardapio[18], produtosCardapio[20], produtosCardapio[13],produtosCardapio[27]
     ]
 };

@@ -174,7 +174,7 @@ main {
 button#finalizar:hover,
 .novopedidobotao:hover,
 .botaoresgate:hover,
-#btnsair:hover {
+#btnsair:hover, .botaolimpar:hover {
     transform: scale(0.96);
     box-shadow: 2px 4px 4px var(--sombraforte);
 }

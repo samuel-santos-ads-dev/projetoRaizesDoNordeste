@@ -1054,6 +1054,28 @@ summary {
     transform: scale(0.96);
 }
 
+.botaolimpar {
+    background-color: var(--texto-secundario);
+    color: var(--branco);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-family: var(--fonte1);
+    cursor: pointer;
+    transition: transform 200ms, box-shadow 200ms;
+    margin: auto;
+    margin-top: 12px;
+    width: auto;
+    display: block;
+    box-shadow: 0px 4px 8px var(--sombrafraca);
+}
+
+.botaolimpar:active {
+    transform: scale(0.96);
+    box-shadow: 0px 2px 4px var(--sombrafraca);
+}
+
 /*-----------------------------------------*/
 /*Fidelidade*/
 .titulorecompensas {
