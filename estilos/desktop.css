@@ -107,7 +107,7 @@ main {
 }
 
 .cabecalho div img {
-    width: 60%;
+    width: 70%;
     max-width: 700px;
     border-radius: 12px;
 }
@@ -120,7 +120,7 @@ main {
 
 .listatres {
     width: 60%;
-    justify-content: space-evenly;
+    justify-content: space-between;
 }
 
 .itens3 {
@@ -163,10 +163,18 @@ main {
     font-size: 1.4em;
 }
 
+.infounidade {
+    font-size: 1.1em;
+}
+
 .botaopedido:hover,
 .botaocardapioconteiner:hover,
 .cartaofidelidade a:hover,
-.adicionarcarrinho:hover {
+.adicionarcarrinho:hover,
+button#finalizar:hover,
+.novopedidobotao:hover,
+.botaoresgate:hover,
+#btnsair:hover {
     transform: scale(0.96);
     box-shadow: 2px 4px 4px var(--sombraforte);
 }

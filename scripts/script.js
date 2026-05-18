@@ -22,7 +22,6 @@ function checkLogin(redirect = true) {
         if (redirect) {
             let paginaAtual = window.location.href;
             if (paginaAtual.includes('login.html')) return false;
-            // Caminho relativo para login
             let base = window.location.pathname.includes('/paginas/') ? '' : 'paginas/';
             window.location.href = base + 'login.html?redirect=' + encodeURIComponent(paginaAtual);
         }
@@ -49,7 +48,6 @@ function atualizarIconeLogin() {
     const iconLogin = document.getElementById('iconelogin');
     if (!iconLogin) return;
 
-    // Define se estamos dentro da pasta 'paginas/'
     let base = window.location.pathname.includes('/paginas/') ? '' : 'paginas/';
 
     if (currentUser) {
@@ -61,7 +59,7 @@ function atualizarIconeLogin() {
     }
 }
 
-// ========== Menu Hamburguer (com classes, sem estilo inline) ==========
+// ========== Menu Hamburguer ==========
 let menudecima = document.querySelector('.menudecima');
 let menuhamburguer = document.querySelector('.menuhamburguer');
 
@@ -69,7 +67,6 @@ function clicado() {
     if (menudecima && menuhamburguer) {
         menudecima.classList.toggle('menu-aberto');
         menuhamburguer.classList.toggle('clicou');
-        // Gerencia foco para acessibilidade
         if (menudecima.classList.contains('menu-aberto')) {
             let primeiroLink = menudecima.querySelector('a');
             if (primeiroLink) primeiroLink.focus();
@@ -79,14 +76,12 @@ function clicado() {
     }
 }
 
-// Fechar menu com ESC
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && menudecima && menudecima.classList.contains('menu-aberto')) {
         clicado();
     }
 });
 
-// Fechar menu ao clicar fora
 document.addEventListener('click', function(e) {
     if (menudecima && menuhamburguer && menudecima.classList.contains('menu-aberto')) {
         if (!menudecima.contains(e.target) && !menuhamburguer.contains(e.target)) {
@@ -95,7 +90,7 @@ document.addEventListener('click', function(e) {
     }
 });
 
-// ========== Modal customizado (substitui alert/confirm) ==========
+// ========== Modais ==========
 function criarModal() {
     const existente = document.getElementById('modal-custom');
     if (existente) existente.remove();
@@ -115,13 +110,12 @@ function criarModal() {
     `;
     document.body.appendChild(modal);
 
-    // Estilos se ainda não existirem
     if (!document.getElementById('modal-estilos')) {
         const style = document.createElement('style');
         style.id = 'modal-estilos';
         style.textContent = `
             .modal-overlay {
-                position: fixed; top: 0; left: 0;
+                position: fixed; top: 0px; left: 0px;
                 width: 100%; height: 100%;
                 background: rgba(0,0,0,0.6);
                 display: flex; align-items: center; justify-content: center;
@@ -131,11 +125,11 @@ function criarModal() {
                 background: white; padding: 24px; border-radius: 16px;
                 max-width: 400px; width: 90%;
                 text-align: center;
-                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+                box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
             }
             .modal-mensagem {
                 font-size: 1.1em; color: #3B2F2F;
-                margin: 0 0 20px; white-space: pre-line;
+                margin: 0px 0px 20px; white-space: pre-line;
                 font-family: system-ui, sans-serif;
             }
             .modal-botoes {
@@ -224,7 +218,7 @@ function simularPagamento(total) {
             msgEl.textContent = `Processando pagamento via ${metodo}...`;
             [btnCartao, btnPix, btnCancelar].forEach(b => b.disabled = true);
             setTimeout(() => {
-                const sucesso = Math.random() > 0.1; // 90% de chance
+                const sucesso = Math.random() > 0.1;
                 if (sucesso) {
                     msgEl.textContent = `✅ Pagamento aprovado via ${metodo}!`;
                     setTimeout(() => fechar(true), 1200);
@@ -272,16 +266,18 @@ function adicionarAoCarrinho(nome, preco, imagem) {
 function mostrarFeedback(nome, emoji = '🛒') {
     let aviso = document.createElement('div');
     aviso.textContent = `${nome} ${emoji}`;
-    aviso.style.position = 'fixed';
-    aviso.style.bottom = '70px';
-    aviso.style.left = '50%';
-    aviso.style.transform = 'translateX(-50%)';
-    aviso.style.background = '#C1440E';
-    aviso.style.color = 'white';
-    aviso.style.padding = '10px 16px';
-    aviso.style.borderRadius = '20px';
-    aviso.style.fontSize = '0.9em';
-    aviso.style.zIndex = '999';
+    Object.assign(aviso.style, {
+        position: 'fixed',
+        bottom: '70px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        background: '#C1440E',
+        color: 'white',
+        padding: '10px 16px',
+        borderRadius: '20px',
+        fontSize: '0.9em',
+        zIndex: '999'
+    });
     document.body.appendChild(aviso);
     setTimeout(() => aviso.remove(), 3000);
 }
@@ -333,9 +329,8 @@ function carregarCarrinho() {
 
     if (totalElemento) totalElemento.innerText = 'R$ ' + total.toFixed(2);
     if (pontosElemento) {
-        let userData = getUserData(currentUser);
-        let pontos = userData ? userData.pontos : 0;
-        pontosElemento.innerText = pontos + ' pontos';
+    const pontosPrevistos = Math.floor(total * 10);
+    pontosElemento.innerText = pontosPrevistos + ' pontos';
     }
 }
 
@@ -398,7 +393,7 @@ function carregarPedidos() {
     }).join('');
 }
 
-// ========== Finalizar Pedido (com pagamento) ==========
+// ========== Finalizar Pedido ==========
 async function finalizarPedido(event) {
     if (event) event.preventDefault();
     if (!currentUser) {
@@ -418,21 +413,49 @@ async function finalizarPedido(event) {
         selectUnidade?.focus();
         return;
     }
+
+    if (typeof cardapioPorUnidade !== 'undefined' && cardapioPorUnidade[unidade]) {
+        const cardapioLocal = cardapioPorUnidade[unidade];
+        const nomesValidos = cardapioLocal.map(p => p.nome);
+        const itensInvalidos = carrinho.filter(item => !nomesValidos.includes(item.nome));
+        if (itensInvalidos.length > 0) {
+            const lista = itensInvalidos.map(i => `• ${i.nome}`).join('\n');
+            await mostrarModal(`Os seguintes itens não estão disponíveis na unidade ${unidade}:\n${lista}\nRemova-os ou escolha outra unidade.`);
+            return;
+        }
+    }
+
     let totalBruto = 0;
-    carrinho.forEach(item => totalBruto += item.preco * item.quantidade);
+    carrinho.forEach(item => {
+        totalBruto += item.preco * item.quantidade;
+    });
+
     let userData = getUserData(currentUser);
     let desconto = userData.desconto || 0;
     let totalFinal = totalBruto;
+    let descontoUtilizado = 0;
+    let pontosEstorno = 0;
+
     if (desconto > 0) {
-        totalFinal = Math.max(0, totalBruto - desconto);
+        if (desconto >= totalBruto) {
+            descontoUtilizado = totalBruto;
+            const troco = desconto - totalBruto;
+            pontosEstorno = Math.floor(troco * 10);
+            userData.pontos = (userData.pontos || 0) + pontosEstorno;
+            totalFinal = 0;
+        } else {
+            descontoUtilizado = desconto;
+            totalFinal = totalBruto - desconto;
+        }
         userData.desconto = 0;
     }
 
-    // Pagamento simulado
-    const pago = await simularPagamento(totalFinal);
-    if (!pago) {
-        mostrarFeedback('Pagamento cancelado', '💳');
-        return;
+    if (totalFinal > 0) {
+        const pago = await simularPagamento(totalFinal);
+        if (!pago) {
+            mostrarFeedback('Pagamento cancelado', '💳');
+            return;
+        }
     }
 
     const pontosGanhos = totalFinal * 10;
@@ -440,7 +463,20 @@ async function finalizarPedido(event) {
     updateUserData(userData);
     salvarPedido(carrinho, totalFinal, pontosGanhos, unidade);
 
-    let msg = `🛒 Pedido concluído!\nUnidade: ${unidade}\nTotal: R$ ${totalFinal.toFixed(2)}\n+${Math.floor(pontosGanhos)} pontos`;
+    let msg = `🛒 Pedido concluído!\nUnidade: ${unidade}\n`;
+    carrinho.forEach(item => {
+        msg += `• ${item.nome} (x${item.quantidade}) - R$ ${(item.preco * item.quantidade).toFixed(2)}\n`;
+    });
+    msg += `\nSubtotal: R$ ${totalBruto.toFixed(2)}`;
+    if (descontoUtilizado > 0) {
+        msg += `\nDesconto aplicado: -R$ ${descontoUtilizado.toFixed(2)}`;
+    }
+    if (pontosEstorno > 0) {
+        msg += `\nTroco convertido em pontos: +${pontosEstorno} pontos`;
+    }
+    msg += `\nTotal pago: R$ ${totalFinal.toFixed(2)}`;
+    msg += `\nVocê ganhou +${Math.floor(pontosGanhos)} pontos nesta compra!`;
+
     await mostrarModal(msg);
     mostrarFeedback('Pedido confirmado!', '🎉');
 
@@ -486,15 +522,43 @@ function initLoginPage() {
         e.preventDefault();
         const ok = await mostrarModal('Ao criar a conta, você concorda com nossos Termos de Uso e Política de Privacidade.', 'confirm');
         if (!ok) return;
-        let user = document.getElementById('usuariocadastro').value.trim();
-        let pass = document.getElementById('senhacadastro').value;
-        let pass2 = document.getElementById('senhacadastro2').value;
+
+        let nome   = document.getElementById('nomecadastro').value.trim();
+        let email  = document.getElementById('emailcadastro').value.trim();
+        let telefone = document.getElementById('telefonecadastro').value.trim();
+        let user   = document.getElementById('usuariocadastro').value.trim();
+        let pass   = document.getElementById('senhacadastro').value;
+        let pass2  = document.getElementById('senhacadastro2').value;
+        let unidadepreferida = document.getElementById('unidadepreferida').value;
+        let ofertas = document.getElementById('ofertas').checked;
         let erro = document.getElementById('errocadastro');
-        if (!user || !pass) { erro.textContent = 'Preencha todos os campos.'; return; }
-        if (pass !== pass2) { erro.textContent = 'As senhas não coincidem.'; return; }
+
+        if (!nome || !user || !pass || !unidadepreferida) {
+            erro.textContent = 'Preencha os campos obrigatórios.';
+            return;
+        }
+        if (pass !== pass2) {
+            erro.textContent = 'As senhas não coincidem.';
+            return;
+        }
         let users = getUsers();
-        if (users.find(u => u.username === user)) { erro.textContent = 'Nome de usuário já existe.'; return; }
-        users.push({ username: user, password: pass, pontos: 0, desconto: 0 });
+        if (users.find(u => u.username === user)) {
+            erro.textContent = 'Nome de usuário já existe.';
+            return;
+        }
+
+        let novo = {
+            username: user,
+            password: pass,
+            nome: nome,
+            email: email,
+            telefone: telefone,
+            unidadepreferida: unidadepreferida,
+            ofertas: ofertas,
+            pontos: 0,
+            desconto: 0
+        };
+        users.push(novo);
         saveUsers(users);
         sessionStorage.setItem('loggedInUser', user);
         window.location.href = '../index.html';
@@ -521,8 +585,8 @@ function renderRecompensas() {
     let userData = getUserData(currentUser);
     document.getElementById('pontosfidelidade').textContent = userData.pontos || 0;
     document.getElementById('descontofidelidade').textContent = (userData.desconto || 0) > 0 ? 'R$ ' + userData.desconto.toFixed(2) : 'Nenhum';
-    const recompensas = [
-        { pontos: 50,  desconto: 5  },
+    const recompensas = typeof recompensasMock !== 'undefined' ? recompensasMock : [
+        { pontos: 50, desconto: 5 },
         { pontos: 100, desconto: 10 },
         { pontos: 200, desconto: 20 },
         { pontos: 350, desconto: 35 },
@@ -566,6 +630,42 @@ function initFidelidadePage() {
     renderRecompensas();
 }
 
+// ========== Mock Data ==========
+function getPrefixoImagem() {
+    return window.location.pathname.includes('/paginas/') ? '../' : '';
+}
+
+function criarCard(produto, prefixo) {
+    return `
+        <article class="card">
+            <img src="${prefixo}${produto.imagem}" alt="${produto.nome}">
+            <h3>${produto.nome}</h3>
+            <p class="preco">R$ ${produto.preco.toFixed(2)}</p>
+            <button class="adicionarcarrinho" aria-label="Adicionar ${produto.nome} ao carrinho">+</button>
+        </article>
+    `;
+}
+
+function criarCardDetalhado(produto, prefixo) {
+    return `
+        <article class="itenscardapio">
+            <div class="topocard">
+                <img src="${prefixo}${produto.imagem}" alt="${produto.nome}">
+                <p class="descricaocardapio">${produto.descricao}</p>
+            </div>
+            <h3>${produto.nome}</h3>
+            <p class="preco">R$ ${produto.preco.toFixed(2)}</p>
+            <button class="adicionarcarrinho" aria-label="Adicionar ${produto.nome} ao carrinho">+</button>
+            <details>
+                <summary>Mais detalhes</summary>
+                <p class="descricaodetalhe">${produto.detalhe}</p>
+                <p class="tempo">⏱ ${produto.tempo}</p>
+                <p class="avaliacao">${produto.avaliacao}</p>
+            </details>
+        </article>
+    `;
+}
+
 // ========== Inicialização ==========
 window.addEventListener('load', () => {
     atualizarIconeLogin();
@@ -595,7 +695,38 @@ window.addEventListener('load', () => {
         }
     });
 
-     // ====== Ano automático ======
+    const prefixoImg = getPrefixoImagem();
+
+    const gridPromo = document.getElementById('gridPromocoes');
+    if (gridPromo && typeof produtosPromocoes !== 'undefined') {
+        gridPromo.innerHTML = produtosPromocoes.map(p => criarCard(p, prefixoImg)).join('');
+    }
+
+    const gridInicio = document.getElementById('gridCardapioInicio');
+    if (gridInicio && typeof produtosCardapio !== 'undefined') {
+        gridInicio.innerHTML = produtosCardapio.slice(0, 6).map(p => criarCard(p, prefixoImg)).join('');
+    }
+
+    const selectUnidadeCardapio = document.getElementById('unidadeCardapio');
+    const gridCompleta = document.getElementById('gridCardapioCompleto');
+    if (selectUnidadeCardapio && gridCompleta) {
+        function carregarCardapioPorUnidade() {
+            const unidade = selectUnidadeCardapio.value;
+            if (unidade && typeof cardapioPorUnidade !== 'undefined' && cardapioPorUnidade[unidade]) {
+                const itens = cardapioPorUnidade[unidade];
+                if (itens.length > 0) {
+                    gridCompleta.innerHTML = itens.map(p => criarCardDetalhado(p, prefixoImg)).join('');
+                } else {
+                    gridCompleta.innerHTML = '<p>Esta unidade não possui itens no momento.</p>';
+                }
+            } else {
+                gridCompleta.innerHTML = '<p>Selecione uma unidade para visualizar o cardápio.</p>';
+            }
+        }
+        selectUnidadeCardapio.addEventListener('change', carregarCardapioPorUnidade);
+    }
+
+    // ====== Ano automático ======
     let ano = document.querySelector('#ano');
     let data = new Date();
     let anoatual = data.getFullYear();

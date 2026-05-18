@@ -59,21 +59,59 @@
             </div>
 
             <form id="painellogin" class="painelform active">
-                <label for="usuariologin" class="sr-only">Nome de usuário</label>
+                <label for="usuariologin" class="labeloculto">Nome de usuário</label>
                 <input type="text" id="usuariologin" placeholder="Nome de usuário" required>
-                <label for="senhalogin" class="sr-only">Senha</label>
+                <label for="senhalogin" class="labeloculto">Senha</label>
                 <input type="password" id="senhalogin" placeholder="Senha" required>
                 <p class="msgerro" id="errologin"></p>
                 <button type="submit">Entrar</button>
             </form>
 
             <form id="painelcadastro" class="painelform">
-                <label for="usuariocadastro" class="sr-only">Nome de usuário</label>
+                <label for="nomecadastro" class="labeloculto">Nome completo</label>
+                <input type="text" id="nomecadastro" placeholder="Nome completo" required>
+
+                <label for="emailcadastro" class="labeloculto">E-mail</label>
+                <input type="email" id="emailcadastro" placeholder="E-mail">
+
+                <label for="telefonecadastro" class="labeloculto">Telefone</label>
+                <input type="tel" id="telefonecadastro" placeholder="Telefone">
+
+                <label for="usuariocadastro" class="labeloculto">Nome de usuário</label>
                 <input type="text" id="usuariocadastro" placeholder="Escolha um nome de usuário" required>
-                <label for="senhacadastro" class="sr-only">Senha</label>
+
+                <label for="senhacadastro" class="labeloculto">Senha</label>
                 <input type="password" id="senhacadastro" placeholder="Crie uma senha" required>
-                <label for="senhacadastro2" class="sr-only">Confirme a senha</label>
+
+                <label for="senhacadastro2" class="labeloculto">Confirme a senha</label>
                 <input type="password" id="senhacadastro2" placeholder="Confirme a senha" required>
+
+                <label for="unidadepreferida">Unidade preferida</label>
+                <select id="unidadepreferida" required>
+                    <option value="">Selecione</option>
+                    <option value="São Luís - Centro">São Luís - Centro (Capital)</option>
+                    <option value="São José de Ribamar">São José de Ribamar</option>
+                    <option value="Raposa">Raposa</option>
+                    <option value="Paço do Lumiar">Paço do Lumiar</option>
+                    <option value="Barreirinhas">Barreirinhas</option>
+                    <option value="Fortaleza">Fortaleza (Capital)</option>
+                    <option value="Recife">Recife (Capital)</option>
+                    <option value="Salvador">Salvador (Capital)</option>
+                    <option value="Natal">Natal (Capital)</option>
+                    <option value="João Pessoa">João Pessoa (Capital)</option>
+                </select>
+
+                <div class="checkboxes">
+                    <label class="checkboxlabel">
+                        <input type="checkbox" id="lgpdconsent" required>
+                        <span>✅ Concordo com a <a href="privacidade.html" target="_blank">Política de Privacidade (LGPD)</a></span>
+                    </label>
+                    <label class="checkboxlabel">
+                        <input type="checkbox" id="ofertas">
+                        <span>📧 Receber ofertas e novidades</span>
+                    </label>
+                </div>
+
                 <p class="msgerro" id="errocadastro"></p>
                 <button type="submit">Criar conta</button>
             </form>
