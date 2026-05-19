@@ -505,10 +505,31 @@ function initLoginPage() {
 
 // ========== Conta ==========
 function initContaPage() {
-    if (!document.getElementById('nomeusuario')) return;
+    const isContaPage = window.location.pathname.includes('conta.html');
+    if (!isContaPage) return;
     
-    if (!checkLogin(false)) {
-        window.location.href = '../index.html';
+    const nomeUsuarioSpan = document.getElementById('nomeusuario');
+    if (!nomeUsuarioSpan) return;
+    
+    if (!currentUser) {
+        nomeUsuarioSpan.textContent = 'Visitante (não logado)';
+        document.getElementById('pontosusuario').textContent = '0';
+        document.getElementById('descontousuario').textContent = 'Nenhum';
+        
+        const btnSair = document.getElementById('btnsair');
+        if (btnSair) btnSair.style.display = 'none';
+        
+        const cartao = document.querySelector('.cartaoinfo');
+        if (cartao && !document.getElementById('btnLogar')) {
+            const btnLogin = document.createElement('button');
+            btnLogin.id = 'btnLogar';
+            btnLogin.textContent = '🔑 Fazer login';
+            btnLogin.classList.add('botaolimpar');
+            btnLogin.addEventListener('click', () => {
+                window.location.href = 'login.html';
+            });
+            cartao.appendChild(btnLogin);
+        }
         return;
     }
     
@@ -516,16 +537,17 @@ function initContaPage() {
     if (!userData) {
         sessionStorage.removeItem('loggedInUser');
         currentUser = null;
-        window.location.href = '../index.html';
+        location.reload();
         return;
     }
     
-    document.getElementById('nomeusuario').textContent = currentUser;
+    nomeUsuarioSpan.textContent = currentUser;
     document.getElementById('pontosusuario').textContent = userData.pontos || 0;
     document.getElementById('descontousuario').textContent = (userData.desconto || 0) > 0 ? 'R$ ' + userData.desconto.toFixed(2) : 'Nenhum';
     
     const btnSair = document.getElementById('btnsair');
     if (btnSair) {
+        btnSair.style.display = 'inline-block';
         btnSair.addEventListener('click', () => {
             sessionStorage.removeItem('loggedInUser');
             currentUser = null;
